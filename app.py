@@ -3,13 +3,13 @@ import pickle
 import numpy as np
 import base64
 
-# लोकल इमेज को base64 में कन्वर्ट करने वाला फंक्शन
+
 def get_base64_of_bin_file(bin_file):
     with open(bin_file, 'rb') as f:
         data = f.read()
     return base64.b64encode(data).decode()
 
-# बैकग्राउंड इमेज सेट करने वाला फंक्शन
+
 def set_background_local_image(image_file):
     bin_str = get_base64_of_bin_file(image_file)
     page_bg_img = f'''
@@ -25,20 +25,19 @@ def set_background_local_image(image_file):
     '''
     st.markdown(page_bg_img, unsafe_allow_html=True)
 
-# लोकल jpg इमेज लगाओ (फोल्डर में irrigation.jpg होना चाहिए)
 set_background_local_image('irrigation.jpg')
 
-# मॉडल लोड करो
+
 model = pickle.load(open('model.pkl', 'rb'))
 
-# पेज सेटिंग
+
 st.set_page_config(
     page_title="Irrigation Prediction 🌾",
     page_icon="💧",
     layout="centered"
 )
 
-# CSS स्टाइलिंग (कलर चेंज + container + हिंदी टेक्स्ट सफेद)
+
 st.markdown(
     """
     <style>
@@ -135,13 +134,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# कंटेनर स्टार्ट
+
 st.markdown('<div class="main-container">', unsafe_allow_html=True)
 
 st.markdown("<h1>🌾 Irrigation Prediction App</h1>", unsafe_allow_html=True)
 st.markdown('<p class="subtitle">नीचे दी गई जानकारी भरें ताकि हम सिंचाई की जरूरत का अनुमान लगा सकें।</p>', unsafe_allow_html=True)
 
-# इनपुट फील्ड्स
+
 with st.container():
     st.markdown('<div class="input-box">', unsafe_allow_html=True)
     temperature = st.number_input("🌡️ Temperature (°C)", min_value=0.0, max_value=50.0, value=25.0, step=0.1)
@@ -162,10 +161,9 @@ with st.container():
     soil_moisture = st.number_input("🌱 Soil Moisture (%)", min_value=0.0, max_value=100.0, value=30.0, step=0.1)
     st.markdown('</div>', unsafe_allow_html=True)
 
-# Prediction के लिए फीचर्स बनाओ
+
 input_features = np.array([[temperature, humidity, rainfall, soil_moisture]])
 
-# Predict बटन और रिजल्ट दिखाओ
 if st.button("Predict Irrigation Need 💧"):
     try:
         prediction = model.predict(input_features)
@@ -175,3 +173,4 @@ if st.button("Predict Irrigation Need 💧"):
         st.error(f"Prediction failed! Error: {e}")
 
 st.markdown('</div>', unsafe_allow_html=True)
+
